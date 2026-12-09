@@ -1,0 +1,298 @@
+/* BHARAT-SHIELD v5.1 Spatial Dark-Gray Token Ramp & Blueprint v6 Overrides */
+
+:root,
+.bp6-dark,
+[data-bp-color-scheme="dark"] {
+  color-scheme: dark;
+
+  /* Canvas & Floating Translucent Dark Blueprint Surfaces (verified >= 4.5:1 over FLIR #FFF5B8 / #FFFFFF) */
+  --bg-canvas: #111418;
+  --surface-rail: rgba(17, 20, 24, 0.94);
+  --surface-card: rgba(28, 33, 39, 0.94);
+  --surface-popover: rgba(37, 42, 49, 0.97);
+  --surface-hover: #2f343c;
+  --surface-border: rgba(143, 153, 168, 0.24);
+  --surface-border-strong: rgba(143, 153, 168, 0.42);
+
+  /* Solid Text Ramp (zero alpha on text for WCAG 2.2 AA contrast predictability) */
+  --text-primary: #e5e8eb;
+  --text-secondary: #abb3bf;
+  --text-tertiary: #8f99a8;
+  --text-muted: #738091; /* Use ONLY on solid #111418 (--bg-canvas) or disabled/incidental states */
+
+  /* Semantic Shade-5 Text Tokens (>= 4.5:1 on card/popover over worst-case FLIR) */
+  --accent-hostile-text: #fa999c;
+  --accent-civil-text: #72ca9b;
+  --accent-predict-text: #8abbff;
+  --accent-caution-text: #fbb360;
+  --accent-unknown-text: #fbd065;
+
+  /* Semantic Shade-4 Stroke & Graphical Tokens (>= 3.0:1 UI graphical contrast) */
+  --accent-hostile-stroke: #e76a6e;
+  --accent-civil-stroke: #32a467;
+  --accent-predict-stroke: #4c90f0;
+  --accent-caution-stroke: #ec9a3c;
+  --accent-unknown-stroke: #d99e0b;
+
+  /* Focus & Active Selection Border */
+  --border-active: #4c90f0;
+  --border-active-high: #8abbff;
+
+  /* Controls & Layout Geometry */
+  --control-height: 30px;
+  --control-height-sm: 24px;
+  --control-height-lg: 40px;
+  --chrome-strip-height: 4px;
+  --chrome-navbar-height: 36px;
+  --chrome-rail-width: 48px;
+  --chrome-drawer-width: 320px;
+  --chrome-inspector-width: 360px;
+  --chrome-dock-max-width: 760px;
+  --chrome-legend-width: 240px;
+  --chrome-pip-width: 320px;
+  --chrome-pip-height: 180px;
+
+  /* Center safe zone between the left rail/drawer and right inspector. */
+  --chrome-overlay-left: 64px;
+  --chrome-overlay-right: calc(var(--chrome-inspector-width) + 24px);
+  --chrome-overlay-width: calc(100vw - var(--chrome-overlay-left) - var(--chrome-overlay-right));
+  --chrome-dock-left: 0px;
+  --chrome-dock-right: 0px;
+  --chrome-pip-safe-left: var(--chrome-overlay-left);
+  --chrome-pip-safe-right: var(--chrome-overlay-right);
+  --chrome-pip-safe-width: var(--chrome-overlay-width);
+
+  /* Typography */
+  --font-sans-stack: var(--font-geist-sans), var(--font-devanagari), "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-mono-stack: var(--font-geist-mono), var(--font-devanagari), "Noto Sans Devanagari", ui-monospace, monospace;
+
+  /* Blueprint v6 Design Token Overrides (wins over blueprint.css @supports oklch block) */
+  --bp-surface-border-radius: 2px;
+  --bp-surface-background-color-default-rest: #111418;
+  --bp-surface-background-color-default-hover: #2f343c;
+  --bp-surface-background-color-default-active: #1c2127;
+  --bp-surface-background-color-default-disabled: #111418;
+  --bp-surface-background-color-elevated-rest: #1c2127;
+  --bp-surface-background-color-elevated-hover: #2f343c;
+  --bp-surface-border-color-default: rgba(143, 153, 168, 0.24);
+  --bp-surface-border-color-hover: rgba(143, 153, 168, 0.42);
+
+  --bp-typography-family-default: var(--font-sans-stack);
+  --bp-typography-family-mono: var(--font-mono-stack);
+  --bp-typography-color-default-rest: #e5e8eb;
+  --bp-typography-color-muted: #abb3bf;
+  --bp-typography-color-default-disabled: #738091;
+
+  --bp-emphasis-focus-color: #4c90f0;
+  --bp-emphasis-focus-width: 2px;
+  --bp-emphasis-focus-offset: 2px;
+  --bp-emphasis-transition-duration: 100ms;
+  --bp-emphasis-motion-reduced: 0;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans-stack);
+}
+
+[data-testid="bharat-shield-v51-root"] {
+  --chrome-overlay-left: 64px;
+  --chrome-overlay-right: calc(var(--chrome-inspector-width) + 24px);
+  --chrome-overlay-width: calc(100vw - var(--chrome-overlay-left) - var(--chrome-overlay-right));
+  --chrome-dock-left: 0px;
+  --chrome-dock-right: 0px;
+  --chrome-pip-safe-left: var(--chrome-overlay-left);
+  --chrome-pip-safe-right: var(--chrome-overlay-right);
+  --chrome-pip-safe-width: var(--chrome-overlay-width);
+}
+
+[data-testid="bharat-shield-v51-root"][data-drawer-open="true"] {
+  --chrome-overlay-left: calc(var(--chrome-rail-width) + 24px + var(--chrome-drawer-width));
+  --chrome-overlay-right: calc(var(--chrome-inspector-width) + 24px);
+  --chrome-dock-left: var(--chrome-overlay-left);
+  --chrome-dock-right: var(--chrome-overlay-right);
+  --chrome-overlay-width: calc(100vw - var(--chrome-overlay-left) - var(--chrome-overlay-right));
+  --chrome-pip-safe-left: var(--chrome-overlay-left);
+  --chrome-pip-safe-right: var(--chrome-overlay-right);
+  --chrome-pip-safe-width: var(--chrome-overlay-width);
+}
+
+@media (min-width: 1024px) and (max-width: 1365px) {
+  [data-testid="bharat-shield-v51-root"] {
+    --chrome-overlay-left: calc(var(--chrome-rail-width) + 24px + var(--chrome-drawer-width));
+    --chrome-overlay-right: calc(var(--chrome-inspector-width) + 24px);
+    --chrome-dock-left: var(--chrome-overlay-left);
+    --chrome-dock-right: var(--chrome-overlay-right);
+    --chrome-overlay-width: calc(100vw - var(--chrome-overlay-left) - var(--chrome-overlay-right));
+    --chrome-pip-safe-left: var(--chrome-overlay-left);
+    --chrome-pip-safe-right: var(--chrome-overlay-right);
+    --chrome-pip-safe-width: var(--chrome-overlay-width);
+  }
+}
+
+/* Global Keyboard Focus Ring (WCAG 2.2 SC 2.4.11 & 1.4.11) */
+:focus-visible,
+.bp6-dark :focus-visible {
+  outline: 2px solid var(--border-active);
+  outline-offset: 2px;
+}
+
+/* Enforce Dark-Only Tooltips (overrides Blueprint v6 .bp6-dark light tooltip inversion) */
+.bp6-dark .bp6-tooltip .bp6-popover-content,
+.bp6-dark .bp6-tooltip.bp6-popover .bp6-popover-content {
+  background: var(--surface-popover);
+  color: var(--text-primary);
+  border: 1px solid var(--surface-border-strong);
+  border-radius: var(--bp-surface-border-radius);
+}
+
+.bp6-dark .bp6-tooltip .bp6-popover-arrow-fill {
+  fill: var(--surface-popover);
+}
+
+.bp6-dark .bp6-tooltip .bp6-popover-arrow-border {
+  fill: var(--surface-border-strong);
+}
+
+/* Crisp 2px Blueprint Surface Radius Overrides */
+.bp6-dark .bp6-card,
+.bp6-dark .bp6-button,
+.bp6-dark .bp6-popover-content,
+.bp6-dark .bp6-dialog,
+.bp6-dark .bp6-tag,
+.bp6-dark .bp6-input,
+.bp6-dark .bp6-callout {
+  border-radius: var(--bp-surface-border-radius);
+}
+
+/* Control Height Standardization */
+.bp6-dark .bp6-button {
+  min-height: var(--control-height);
+}
+
+.bp6-dark .bp6-button.bp6-small {
+  min-height: var(--control-height-sm);
+}
+
+.bp6-dark .bp6-button.bp6-large {
+  min-height: var(--control-height-lg);
+}
+
+/* Tabular Monospace Numerals */
+.tabular-nums {
+  font-family: var(--font-mono-stack);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 24px Canvas Gradient Scrim Utilities */
+.scrim-edge-top {
+  background: linear-gradient(
+    to bottom,
+    rgba(17, 20, 24, 0.92) 0%,
+    rgba(17, 20, 24, 0.65) 14px,
+    rgba(17, 20, 24, 0) 24px
+  );
+}
+
+.scrim-edge-bottom {
+  background: linear-gradient(
+    to top,
+    rgba(17, 20, 24, 0.92) 0%,
+    rgba(17, 20, 24, 0.65) 14px,
+    rgba(17, 20, 24, 0) 24px
+  );
+}
+
+.scrim-edge-left {
+  background: linear-gradient(
+    to right,
+    rgba(17, 20, 24, 0.92) 0%,
+    rgba(17, 20, 24, 0.65) 14px,
+    rgba(17, 20, 24, 0) 24px
+  );
+}
+
+.scrim-edge-right {
+  background: linear-gradient(
+    to left,
+    rgba(17, 20, 24, 0.92) 0%,
+    rgba(17, 20, 24, 0.65) 14px,
+    rgba(17, 20, 24, 0) 24px
+  );
+}
+
+/* Reduced Motion Compliance (WCAG 2.2 / OS prefers-reduced-motion) */
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  .bp6-dark,
+  [data-bp-color-scheme="dark"] {
+    --bp-emphasis-transition-duration: 0ms;
+    --bp-emphasis-motion-reduced: 1;
+  }
+
+  .bp6-skeleton,
+  .bp6-dark .bp6-skeleton {
+    animation: none !important;
+    background: rgba(143, 153, 168, 0.16) !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Section 12 Responsive Breakpoints */
+@media (max-width: 1919px) {
+  :root,
+  .bp6-dark,
+  [data-bp-color-scheme="dark"] {
+    --chrome-inspector-width: 320px;
+    --chrome-dock-max-width: 640px;
+    --chrome-pip-width: 280px;
+    --chrome-pip-height: 158px;
+  }
+}
+
+@media (max-width: 1365px) {
+  .v51-inspector-frame {
+    top: auto !important;
+    bottom: 64px !important;
+  }
+
+  [data-testid="entity-inspector"] .bp6-tab-list {
+    column-gap: 4px;
+  }
+
+  [data-testid="entity-inspector"] .bp6-tab {
+    font-size: 12px;
+  }
+}
+
+.v51-dialog-portal {
+  z-index: 90;
+}
+
+.v51-dialog-portal .bp6-dialog {
+  max-height: calc(100vh - 32px);
+}
+
+@media (min-width: 2560px) {
+  :root,
+  .bp6-dark,
+  [data-bp-color-scheme="dark"] {
+    font-size: 15px;
+  }
+}
+
+
